@@ -207,7 +207,7 @@ export function installMatrix(p5, fn) {
   /**
    * The sketch's host context — the `@nakednous/host` object behind every
    * handle, track, helm and stream p5.tree creates, one per canvas. Reach for
-   * it when you want a host construct p5.tree has no verb for: `labels`, the
+   * it when you want a host construct p5.tree has no call for: `labels`, the
    * DOM text layer over the canvas, or `orbit`, the camera gesture that
    * replaces `orbitControl` on a camera state. Null before `createCanvas()`.
    *
