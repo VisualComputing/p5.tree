@@ -81,5 +81,19 @@ project is not deployed yet — the first publish comes first.
 p5 (CDN, pinned) + the site-local bundle + the box, run as a classic global-mode sketch; an
 IntersectionObserver mounts a figure as it nears the viewport and unmounts it off-screen, at most eight
 live at once, losing each WebGL context explicitly. The editor is the package's, imported only where
-there is an example. The examples in Chromium are the maintainer's gate; this folder carries no browser
-probe, and adding one is a decision the design has not taken.
+there is an example. The examples in Chromium are the maintainer's gate, and
+`tools/docs/browser-check.mjs` is the executable part of it.
+
+## The browser probe
+
+```
+node tools/docs/browser-check.mjs [--shots <dir>] [--json]
+```
+
+It serves `site/` (so `npm run docs` comes first) and drives headless Chromium over CDP with no
+dependency. It checks the mount on every page, two editors on one page, Mod-Enter, undo and redo,
+byte-exact Reset, an edit typed during a delayed import, an editor asset that 404s, the theme colours in
+both themes and across a live switch, the longest sketch's last line, that no editor wraps, and — this
+site's own failure, which no file-level gate can see — that p5's canvas takes a size in the frame. It
+reads presence, geometry and computed colour, never a pixel. The landing page carries no live demo here,
+so the module pass does not run; the architecture map pass waits for a map.
